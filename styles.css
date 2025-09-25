@@ -1,0 +1,233 @@
+/* :root {
+    --card-width: calc(1080/6 * 1px);
+    --card-height: calc(var(--card-width) * 1.5); 
+} */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #131313;
+    text-align: center;
+    background-color: #d8d7d7;
+    overflow-x: hidden;
+}
+
+section.sw {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 1.4rem 2rem 1.4rem;
+    /* height: 100vh; */
+}
+
+.sw__title {
+    font-size: 1.78rem;
+    margin: 1rem 0 .5rem 0;
+}
+
+.sw_message {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: .8rem;
+}
+
+.sw__cards {
+    /* height: 100%; */
+    display: grid;
+    /* grid-template-columns: repeat(6, var(--card-width)); */
+    grid-template-columns: repeat(6, 1fr);
+    /* grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); */
+    /* grid-template-rows: repeat(2, var(--card-height)); */
+    grid-template-rows: repeat(2, calc(200px * 1.2));
+    justify-content: center;
+    grid-gap: 1.2rem;
+}
+
+/* Individual Card Styles */
+div.card {
+    position: relative;
+    border-radius: 7px;
+    border: 2px solid white;
+    box-shadow: 0px 0px 3px 4px black;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease-in-out;
+}
+.card.flipped {
+    transform: rotateY(180deg);
+    /* transform: rotateY(0.5turn); */
+}
+
+.card .back {
+    position: absolute; 
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 8px;
+    transition: background 1s ease-in-out;
+}
+
+img.back-image {
+    width: 82%;
+    height: auto;
+    display: block;
+    border: 2px solid black;
+    border-radius: 4px;
+    transition: border-color 1s ease-in-out;
+}
+
+.card .front {
+    position: absolute;
+    height: 100%; 
+    width: 100%;
+    background: url("./images/star-wars.jpg") center;
+    background-size: cover;
+    border-radius: 7px;
+    backface-visibility: hidden;
+    cursor: pointer;
+}
+
+/* Overlay */
+.image-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    /* set image-overlay to be the width and height of the viewport */
+    width: 100%;
+    height: 0%;
+    background-color: rgba(0, 0, 0, .8);
+    opacity: 0; 
+    transition: all .8s ease;
+}
+
+.image-overlay img {
+    /* keep aspect ratio of of image by setting max-width and max-height propreties to be 100% of its parent div */
+    max-width: 100%;
+    min-width: 1100px;
+    max-height: 100%;
+}
+
+/* Bubbles */
+.bubbles {
+    /* set the bubble position relative to its <body> parent */
+    position: absolute;
+    /* set bubbles to be the the width of the body's content and set height to full viewport*/
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+}
+
+.bubble {
+    position: absolute;
+    top: -10px; /* bubble above the viewport */
+    z-index: 10;
+    width: 20px;
+    height: 20px;
+    background-color: #db0a50;
+    border: 1px solid #202020;
+    border-radius: 50%;
+    opacity: 1;
+    animation: fall linear;
+}
+@keyframes fall {
+    0% {
+        tranform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.bubble.pink {
+    background-color: #e44177;
+}
+
+.bubble.yellow {
+    background-color: #f0bd16;
+}
+
+.bubble.blue {
+    background-color: #1316ca;
+}
+
+/*Media Queries*/
+@media(max-width: 990px) {
+    .sw__cards {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, calc(200px * 1.08));
+    }
+}
+
+@media(max-width: 680px) {
+    .sw__cards {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 195px);
+    }
+}
+
+@media(max-width: 450px) {
+    .sw__cards {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(6, 180px);
+    }
+}
+
+/*Sweet Alert Message*/
+.swal-modal {
+    border: 4px solid black;
+    border-radius: 25px;
+}
+
+.swal-icon {
+    opacity: 1;
+    border-width: 5px;
+}
+
+.swal-text {
+    color: black;
+}
+
+.swal-button-container .swal-button {
+    background-color: #448be7;
+    border: 2px solid black;
+}
+.swal-button-container .swal-button:hover {
+    background-color: #08bd08;
+}
+
+/*style all 3 icons individually*/
+.swal-icon--warning {
+    border-color: orange !important;
+}
+
+.swal-icon .swal-icon--warning__body,
+.swal-icon .swal-icon--warning__dot {
+    background-color: orange;
+}
+
+.swal-icon--error {
+    border-color: red !important;
+}
+
+.swal-icon--error__line--left,
+.swal-icon--error__line--right {
+    background-color: red;
+}
+
+.swal-icon--success__ring {
+    border-color: green;
+}
+
+.swal-icon--success__line--long,
+.swal-icon--success__line--tip {
+    background-color: green;
+}
