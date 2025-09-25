@@ -87,8 +87,8 @@ function displayCards(cards) {
         // add image to the back of the card
         const image = document.createElement("img");
         image.classList.add("back-image");
-        // image.src = `${card.image}`;
-        image.src = `${card.image}.jpg`;
+        image.src = `${card.image}`;
+        // image.src = `${card.image}.jpg`;
         // image.src = card.image + ".jpg";
         backCardDiv.appendChild(image);
 
