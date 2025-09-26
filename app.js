@@ -48,11 +48,10 @@ function shuffle() {
 
 // run the displayCards function only once per game 
 function displayCards(cards) {
-    console.log('welcome to the random card game');
+    console.log('random card game');
 
     for(const card of cards) {
-    //     // OPTION 1: directly adding created elements to the DOM
-    //     // #1. create the card wrapper
+    //     // #1. create the card div
     //     let cardItem = document.createElement("div");
     //     cardItem.classList.add("card");
     //     cardItem.setAttribute("data-name", card.name);
@@ -60,7 +59,7 @@ function displayCards(cards) {
     //     // #2. add the front and back of the card
     //     cardItem.innerHTML = `
     //         <div class="back">
-    //             <img class="back-image" src="${card.image}.png"> 
+    //             <img class="back-image" src="${card.image}"> 
     //         </div>
 
     //         <div class="front"></div>
@@ -69,8 +68,7 @@ function displayCards(cards) {
     //     cardsContainer.appendChild(cardItem);
     // }
 
-        // OPTION 2: creating and adding elements to the DOM
-        // create our entire card
+        // create entire card
         const cardItem = document.createElement("div");
         cardItem.classList.add("card");
         // cardItem.className = "card";
@@ -87,9 +85,10 @@ function displayCards(cards) {
         // add image to the back of the card
         const image = document.createElement("img");
         image.classList.add("back-image");
-        image.src = `${card.image}`;
         // image.src = `${card.image}.jpg`;
         // image.src = card.image + ".jpg";
+        // image.src = `${card.image}`;
+        image.setAttribute("src", card.image);
         backCardDiv.appendChild(image);
 
         // append our front and back to the cardItem
@@ -184,7 +183,6 @@ function matchCards() {
     setCardBackgroundBorder(firstCard, "green", "white");
     setCardBackgroundBorder(secondCard, "green", "white");
 
-    // reset some variables / flags
     resetFlags();
 };
 
@@ -209,7 +207,6 @@ function unflipCards() {
         firstCard.classList.remove("flipped");
         secondCard.classList.remove("flipped");
 
-        // reset some variables / flags
         resetFlags();
     }, 1000);
 };
